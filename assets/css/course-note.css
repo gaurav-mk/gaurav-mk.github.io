@@ -82,6 +82,84 @@
 .model-3d .m3d-btns button { width: 30px; height: 30px; padding: 0; background: rgba(16, 20, 24, .75); border: 1px solid var(--border-strong); color: var(--text-muted); font-size: 15px; line-height: 1; cursor: pointer; }
 .model-3d .m3d-btns button:hover { color: var(--text); border-color: var(--accent); }
 @media (max-width: 600px) { .note-body .model-3d { aspect-ratio: 4 / 3; } .model-3d .m3d-hint { display: none; } }
+
+/* Full-screen 3D hero (projects.json "model"). It stays stuck under the nav while
+   .note-sheet slides up over it; --p goes 0 -> 1 over the first screen of scrolling. */
+.model-hero {
+  --p: 0;
+  position: sticky; top: 64px; z-index: 0;
+  height: calc(100vh - 64px); height: calc(100svh - 64px);
+  overflow: hidden;
+  background: radial-gradient(ellipse 60% 55% at 62% 48%, rgba(124, 179, 66, .09), transparent 70%);
+}
+.model-hero[hidden] { display: none; }
+.model-hero .model-3d {
+  position: absolute; inset: 0; cursor: grab;
+  transform: scale(calc(1 - var(--p) * .18)); opacity: calc(1 - var(--p) * .6);
+  will-change: transform, opacity;
+}
+.model-hero .model-3d:active { cursor: grabbing; }
+.model-hero .m3d-hint { left: auto; right: 60px; bottom: auto; top: 26px; }
+.model-hero .m3d-btns { top: 18px; right: 18px; }
+.model-hero::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(16, 20, 24, .75), transparent);
+}
+.mh-text {
+  position: absolute; z-index: 2; pointer-events: none;
+  left: clamp(24px, 4vw, 72px); top: 50%; max-width: 440px;
+  text-shadow: 0 2px 18px rgba(16, 20, 24, .9);
+  transform: translateY(calc(-50% - var(--p) * 90px)); opacity: calc(1 - var(--p) * 2);
+}
+.mh-cat { display: inline-block; font: 500 10.5px var(--font-mono); letter-spacing: .2em; padding: 4px 10px; border: 1px solid currentColor; border-radius: 3px; }
+.mh-green { color: var(--accent); }
+.mh-orange { color: var(--gold); }
+.mh-title { margin: 16px 0 14px; font-size: clamp(34px, 5vw, 62px); line-height: 1.04; font-weight: 700; letter-spacing: -1.2px; color: var(--text); }
+.mh-desc { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--text-body); }
+.mh-scroll {
+  position: absolute; z-index: 2; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: none; border: 0; padding: 6px 10px; cursor: pointer;
+  font: 500 10px var(--font-mono); letter-spacing: .28em; text-transform: uppercase; color: var(--text-muted);
+  opacity: calc(1 - var(--p) * 5); transition: color .2s;
+}
+.mh-scroll:hover { color: var(--text); }
+.mh-mouse { position: relative; width: 22px; height: 34px; border: 1.5px solid currentColor; border-radius: 12px; }
+.mh-mouse::after {
+  content: ''; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px;
+  border-radius: 2px; background: var(--accent); animation: mh-wheel 1.8s cubic-bezier(.5, 0, .5, 1) infinite;
+}
+@keyframes mh-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+
+/* The note becomes a frosted sheet that slides over the hero */
+.has-model-hero .note-sheet {
+  position: relative; z-index: 2;
+  background: rgba(16, 20, 24, .88);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border-strong); border-radius: 28px 28px 0 0;
+  box-shadow: 0 -30px 70px rgba(0, 0, 0, .5);
+}
+.has-model-hero .note-sheet::before {
+  content: ''; display: block; width: 44px; height: 4px; margin: 12px auto 0; border-radius: 2px; background: var(--border-strong);
+}
+.has-model-hero .note-header { padding-top: 48px; }
+/* The sticky contents list and hero.json sidebar centre on the viewport, so they would float
+   over the 3D hero; they fade in once the sheet has nearly reached the top. */
+.has-model-hero .article-toc.has-hero, .has-model-hero .note-hero { opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+.has-model-hero.hero-passed .article-toc.has-hero, .has-model-hero.hero-passed .note-hero { opacity: 1; visibility: visible; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .mh-text { left: 20px; right: 20px; top: auto; bottom: 92px; transform: translateY(calc(var(--p) * -90px)); }
+  .mh-desc { font-size: 14px; }
+  .model-hero .m3d-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-hero .model-3d { transform: none; }
+  .mh-text { transform: translateY(-50%); }
+  .mh-mouse::after { animation: none; }
+}
 .note-body hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
 .note-body table { width: 100%; border-collapse: collapse; margin: 0 0 20px; border: 1px solid var(--border-strong); font-size: 13.5px; }
 .note-body th, .note-body td { border: 1px solid var(--border); padding: 8px 14px; text-align: left; }

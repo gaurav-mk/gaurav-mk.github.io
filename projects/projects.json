@@ -3,6 +3,7 @@
         "title": "Joint Bluetooth and MIOTY Localisation Module",
         "description": "Low-power localization tag combining BLE short-range tracking and mioty long-range fallback in a single 2.4 GHz transceiver. Custom circular PCB, 9-axis IMU, coin-cell powered.",
         "cover": "PCB_3D_Blue.webp",
+        "model": "board.glb",
         "tags": [
             "BLE",
             "MIOTY",
@@ -81,6 +82,7 @@
         "title": "USB to Optical Converter",
         "description": "A device that converts USB signals to optical signals for long-distance communication.",
         "cover": "U2O.webp",
+        "model": "U2O board.glb",
         "tags": [
             "USB",
             "Optical Communication",

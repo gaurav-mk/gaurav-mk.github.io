@@ -194,6 +194,33 @@ that side of things.
 That's it — the card appears on `/projects/` automatically, in the order
 its key appears in the JSON object.
 
+### Board projects (3D hero page)
+
+A project with a PCB gets the board page: the KiCad 3D model fills the screen
+on top, with the title on the left and a "Scroll down" cue, and the note
+slides up over it as a frosted sheet. One command sets it all up:
+
+```
+pip install trimesh scipy networkx      # plus cascadio for STEP input
+python tools/new_board_project.py my-board --board "my-board.glb" \
+    --title "My Board" --description "One-line summary." --tags "KiCad,USB"
+```
+
+`--board` is the KiCad export (`File -> Export -> GLB`, or STEP). The script:
+
+1. writes `projects/my-board/board.glb` through `tools/pcb2glb.py`, which
+   solders the pin holes, fills the vias (KiCad exports a bare board) and
+   fixes parts that would otherwise render as dark metal;
+2. creates `projects/my-board/my-board.md` from `Templates/Board Project.md`
+   (Overview, Architecture, Hardware, The Board, Bring-up and Testing,
+   Results, Lessons Learned);
+3. adds the `projects.json` entry with `"model": "board.glb"` and
+   `"visible": false`, so the card stays hidden until you set it to `true`.
+
+For an existing project, run the same command with just the slug and
+`--board`: it adds the model and keeps the note. After a board change,
+re-run `tools/pcb2glb.py` on the new export to refresh the model.
+
 ### `projects.json` schema
 
 `projects.json` is a single object keyed by `folder` — the folder name
@@ -223,6 +250,7 @@ itself is the unique key, so it's never repeated inside the value:
 | `category`    | string            | yes      | e.g. `ONGOING`, `ACADEMIC`, `PUBLISHED` — drives both the filter chips at the top of the page and the badge text shown on the card. Add a new value here any time (also add a matching filter chip button in `index.html` if you want it filterable). |
 | `catColor`    | string            | yes      | One of `green`, `yellow`, `orange` — the color of the category badge (`● CATEGORY`) on the card. See table below. |
 | `visible`     | boolean           | yes      | Set to `false` to keep a project in the JSON as a draft without it appearing on `/projects/` yet. |
+| `model`       | string            | no       | A `.glb` inside the project folder. Turns the page into the board page with the full-screen 3D hero (see "Board projects" above). Prepare it with `tools/pcb2glb.py`. |
 
 Every card's button always reads **"View project →"** and links to `/projects/<folder>/`.
 
