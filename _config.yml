@@ -7,3 +7,4 @@ exclude:
   - README.md
   - Templates/
   - AGENTS.md
+  - tools/

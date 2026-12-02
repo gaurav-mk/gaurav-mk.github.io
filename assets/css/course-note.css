@@ -71,6 +71,17 @@
 .note-body .callout-grid > .callout-content { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .note-body .callout-grid .callout { margin: 0; }
 .note-body img { max-width: 100%; display: block; margin: 8px 0 20px; border: 1px solid var(--border-strong); }
+/* Interactive 3D model viewer (assets/js/viewer3d.js) */
+.note-body .model-3d { position: relative; aspect-ratio: 16 / 10; margin: 8px 0 20px; border: 1px solid var(--border-strong); background: radial-gradient(ellipse at 50% 45%, #1f262c 0%, var(--bg-card) 75%); overflow: hidden; cursor: grab; }
+.note-body .model-3d:active { cursor: grabbing; }
+.model-3d:fullscreen { aspect-ratio: auto; border: none; }
+.model-3d canvas { display: block; width: 100%; height: 100%; outline: none; transition: opacity .5s; }
+.model-3d .m3d-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 12px var(--font-mono); color: var(--text-faint); }
+.model-3d .m3d-hint { position: absolute; left: 12px; bottom: 10px; font: 400 11px var(--font-mono); color: var(--text-faint); pointer-events: none; transition: opacity .4s; }
+.model-3d .m3d-btns { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.model-3d .m3d-btns button { width: 30px; height: 30px; padding: 0; background: rgba(16, 20, 24, .75); border: 1px solid var(--border-strong); color: var(--text-muted); font-size: 15px; line-height: 1; cursor: pointer; }
+.model-3d .m3d-btns button:hover { color: var(--text); border-color: var(--accent); }
+@media (max-width: 600px) { .note-body .model-3d { aspect-ratio: 4 / 3; } .model-3d .m3d-hint { display: none; } }
 .note-body hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
 .note-body table { width: 100%; border-collapse: collapse; margin: 0 0 20px; border: 1px solid var(--border-strong); font-size: 13.5px; }
 .note-body th, .note-body td { border: 1px solid var(--border); padding: 8px 14px; text-align: left; }

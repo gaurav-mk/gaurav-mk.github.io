@@ -12,9 +12,15 @@
   // Same Obsidian-style image embed as courses/course.js:
   //   ![[image.png]]      -> ![image.png](<folder>/image.png)
   //   ![[image.png|alt]]  -> ![alt](<folder>/image.png)
+  // 3D models (.glb/.gltf/.stl) become an interactive viewer (assets/js/viewer3d.js):
+  //   ![[board.glb|label]] -> <div class="model-3d" data-src="<folder>/board.glb">
   function preprocessObsidian(md, folder) {
     return md.replace(/!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (_, file, alias) {
       var alt = alias || file;
+      if (/\.(glb|gltf|stl)$/i.test(file.trim())) {
+        return '<div class="model-3d" data-src="' + esc(encodePath(folder, file.trim())) +
+          '" data-label="' + esc(alt) + '"></div>';
+      }
       return '![' + alt + '](' + encodePath(folder, file.trim()) + ')';
     });
   }
@@ -98,6 +104,7 @@
         .then(function (md) {
           bodyEl.innerHTML = window.marked.parse(preprocessObsidian(md, slug));
           buildToc();
+          if (window.init3DViewers) window.init3DViewers(bodyEl);
         })
         .catch(function (err) {
           bodyEl.innerHTML = '<p class="note-empty">Could not load notes (' + esc(err.message) + ').</p>';

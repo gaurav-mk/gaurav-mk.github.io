@@ -10,6 +10,7 @@ Keep it up to date: when a preference changes, or a video's notes are finished, 
 - `courses/courses.json` lists each course. Its `notesFile` field names the course's main note.
 - `courses/course.js` fetches the raw `.md`, converts Obsidian links, and renders it with `marked.js`.
 - The sidebar on a note page is built from `##` headings only.
+- Project notes can embed an interactive 3D model with `![[model.glb|label]]` (also `.gltf` and `.stl`). `projects/project.js` turns it into a viewer drawn by `assets/js/viewer3d.js`, with Three.js loaded from a CDN only when a model is on the page. Convert KiCad STEP exports with `python tools/step2glb.py in.step out.glb` (needs `pip install cascadio`). It turns the board Z-up to Y-up and fixes the materials, which otherwise render as dark metal.
 
 ## Making Notes From Transcripts
 The owner pastes one video transcript at a time, and you turn it into notes.
