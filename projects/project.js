@@ -88,6 +88,12 @@
     heroEl.hidden = false;
     document.body.classList.add('has-model-hero');
 
+    // The nav is one row on desktop but wraps on phones; the hero fills exactly what's left.
+    var nav = document.querySelector('.nav-bar');
+    function fitNav() { heroEl.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 64) + 'px'); }
+    fitNav();
+    window.addEventListener('resize', fitNav);
+
     heroEl.querySelector('.mh-scroll').addEventListener('click', function () {
       window.scrollTo({ top: heroEl.offsetHeight, behavior: 'smooth' });
     });

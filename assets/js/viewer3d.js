@@ -123,13 +123,15 @@
       hint.style.opacity = '0';
     });
 
-    // ---- size: the hero shifts the board right of the title on wide screens, and up on narrow ones
+    // ---- size: on wide screens the hero shifts the board right of the title; on narrow ones the
+    // CSS already gives the board its own area above the text, so it stays centred there
     function resize() {
       var w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      if (hero) camera.setViewOffset(w, h, w > 900 ? -0.14 * w : 0, w > 900 ? 0.02 * h : 0.12 * h, w, h);
+      if (hero && w > 900) camera.setViewOffset(w, h, -0.14 * w, 0.02 * h, w, h);
+      else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     }
     resize();
@@ -169,7 +171,9 @@
       var radius = size.length() / 2;
       var fit = Math.min(camera.aspect, 1); // narrow screens need the camera further back
       // A bounding sphere over-estimates a flat board, so the factor brings it closer to filling the frame.
-      var dist = (hero ? 0.8 : 0.7) * radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / fit;
+      // (the hero on a phone gets more margin, so a wide board doesn't run off the sides)
+      var factor = hero ? (el.clientWidth > 900 ? 0.8 : 0.9) : 0.7;
+      var dist = factor * radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / fit;
       home.set(0.85, 0.75, 1).normalize().multiplyScalar(dist);
       camera.near = dist / 100;
       camera.far = dist * 20;

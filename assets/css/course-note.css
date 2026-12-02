@@ -87,8 +87,8 @@
    .note-sheet slides up over it; --p goes 0 -> 1 over the first screen of scrolling. */
 .model-hero {
   --p: 0;
-  position: sticky; top: 64px; z-index: 0;
-  height: calc(100vh - 64px); height: calc(100svh - 64px);
+  position: sticky; top: var(--nav-h, 64px); z-index: 0; /* --nav-h: real nav height, set by project.js */
+  height: calc(100vh - var(--nav-h, 64px)); height: calc(100svh - var(--nav-h, 64px));
   overflow: hidden;
   background: radial-gradient(ellipse 60% 55% at 62% 48%, rgba(124, 179, 66, .09), transparent 70%);
 }
@@ -150,8 +150,20 @@
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
 .reveal.in { opacity: 1; transform: none; }
 
+/* Narrow screens: the board gets the space above the text instead of sitting behind it,
+   so a long title never covers it. */
 @media (max-width: 900px) {
-  .mh-text { left: 20px; right: 20px; top: auto; bottom: 92px; transform: translateY(calc(var(--p) * -90px)); }
+  .model-hero { display: flex; flex-direction: column; }
+  .model-hero .model-3d { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; }
+  .mh-text {
+    position: relative; left: auto; top: auto; max-width: none; padding: 0 20px 84px;
+    transform: translateY(calc(var(--p) * -90px));
+  }
+  /* the floating Resume / Book buttons take the bottom right, so the cue moves to the bottom left */
+  .mh-scroll { left: 14px; bottom: 22px; transform: none; flex-direction: row; gap: 10px; }
+  .mh-mouse { width: 18px; height: 28px; }
+  .mh-mouse::after { top: 5px; }
+  .mh-title { margin: 12px 0 10px; font-size: clamp(30px, 8.5vw, 44px); }
   .mh-desc { font-size: 14px; }
   .model-hero .m3d-hint { display: none; }
 }
